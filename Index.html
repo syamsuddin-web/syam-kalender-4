@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KALENDER PENDIDIKAN MIS NURUL HIDAYAH SALUBUA</title>
+
+<meta name="description" content="Kalender Pendidikan MIS Nurul Hidayah Salubua">
+<meta name="theme-color" content="#0b7a3d">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef2f7;
+padding:20px;
+color:#222;
+}
+
+.container{
+max-width:1500px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo{
+width:100px;
+height:100px;
+border-radius:50%;
+background:white;
+padding:5px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.title h1{
+font-size:35px;
+color:#0b7a3d;
+}
+
+.title h2{
+font-size:22px;
+margin-top:5px;
+}
+
+.realtime{
+margin-top:10px;
+font-size:18px;
+font-weight:bold;
+color:#0b7a3d;
+}
+
+.controls{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#0b7a3d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+opacity:0.9;
+}
+
+.calendar{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+gap:20px;
+}
+
+.month{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.08);
+}
+
+.month-header{
+background:#0b7a3d;
+color:white;
+padding:12px;
+font-size:20px;
+font-weight:bold;
+text-align:center;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+text-align:center;
+padding:8px;
+height:65px;
+vertical-align:top;
+position:relative;
+cursor:pointer;
+font-size:14px;
+}
+
+th{
+background:#f5f5f5;
+}
+
+.sunday{
+color:red;
+font-weight:bold;
+}
+
+.friday{
+color:green;
+font-weight:bold;
+}
+
+.today{
+background:#ffe066;
+border:2px solid orange;
+}
+
+.note{
+display:block;
+margin-top:4px;
+padding:2px 4px;
+border-radius:5px;
+font-size:10px;
+color:white;
+}
+
+.libur{
+background:#e74c3c;
+}
+
+.kegiatan{
+background:#3498db;
+}
+
+.ujian{
+background:#f39c12;
+}
+
+.rapat{
+background:#9b59b6;
+}
+
+.asas{
+background:#16a085;
+}
+
+.legend{
+margin-top:30px;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.legend div{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.box{
+width:20px;
+height:20px;
+border-radius:5px;
+}
+
+.efektif{
+background:#b7f7b7;
+}
+
+.analysis{
+margin-top:40px;
+overflow-x:auto;
+}
+
+.section-title{
+background:#0b7a3d;
+color:white;
+padding:12px;
+border-radius:10px;
+font-size:22px;
+margin-bottom:15px;
+font-weight:bold;
+}
+
+.note-list{
+margin-top:30px;
+}
+
+.note-item{
+background:#f8f8f8;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.note-actions{
+display:flex;
+gap:5px;
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.modal-content{
+background:white;
+padding:20px;
+border-radius:15px;
+width:90%;
+max-width:400px;
+}
+
+.modal-content h3{
+margin-bottom:15px;
+color:#0b7a3d;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.footer{
+margin-top:40px;
+text-align:center;
+font-weight:bold;
+color:#0b7a3d;
+}
+
+@media(max-width:768px){
+
+th,td{
+height:55px;
+font-size:12px;
+}
+
+.title h1{
+font-size:26px;
+}
+
+.title h2{
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img src="https://iili.io/BpjIumg.png" class="logo">
+
+<div class="title">
+<h1>KALENDER PENDIDIKAN</h1>
+<h2>MIS NURUL HIDAYAH SALUBUA</h2>
+
+<div class="realtime" id="clock"></div>
+</div>
+
+</div>
+
+<div class="controls">
+
+<button onclick="prevMonth()">⬅ Bulan Sebelumnya</button>
+
+<button onclick="goToday()">📅 Hari Ini</button>
+
+<button onclick="nextMonth()">Bulan Berikutnya ➡</button>
+
+</div>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="legend">
+
+<div><span class="box efektif"></span> Hari Efektif</div>
+
+<div><span class="box libur"></span> Hari Libur</div>
+
+<div><span class="box ujian"></span> Ujian Madrasah</div>
+
+<div><span class="box asas"></span> ASAS Semester</div>
+
+</div>
+
+<div class="analysis">
+
+<div class="section-title">
+ANALISIS HARI EFEKTIF
+</div>
+
+<table>
+
+<tr>
+<th>Bulan</th>
+<th>Total Hari</th>
+<th>Hari Efektif</th>
+<th>Keterangan</th>
+</tr>
+
+<tr>
+<td>Juli 2025</td>
+<td>31</td>
+<td>10</td>
+<td>Awal tahun ajaran dan MPLS</td>
+</tr>
+
+<tr>
+<td>Agustus 2025</td>
+<td>31</td>
+<td>26</td>
+<td>Pembelajaran aktif</td>
+</tr>
+
+<tr>
+<td>September 2025</td>
+<td>30</td>
+<td>25</td>
+<td>Maulid Nabi</td>
+</tr>
+
+<tr>
+<td>Oktober 2025</td>
+<td>31</td>
+<td>27</td>
+<td>Pembelajaran aktif</td>
+</tr>
+
+<tr>
+<td>November 2025</td>
+<td>30</td>
+<td>19</td>
+<td>Persiapan ASAS</td>
+</tr>
+
+<tr>
+<td>Desember 2025</td>
+<td>31</td>
+<td>10</td>
+<td>ASAS dan libur semester</td>
+</tr>
+
+<tr>
+<td>Januari 2026</td>
+<td>31</td>
+<td>23</td>
+<td>Awal semester genap</td>
+</tr>
+
+<tr>
+<td>Februari 2026</td>
+<td>28</td>
+<td>23</td>
+<td>Pembelajaran aktif</td>
+</tr>
+
+<tr>
+<td>Maret 2026</td>
+<td>31</td>
+<td>12</td>
+<td>Libur Idul Fitri</td>
+</tr>
+
+<tr>
+<td>April 2026</td>
+<td>30</td>
+<td>25</td>
+<td>Ujian Madrasah</td>
+</tr>
+
+<tr>
+<td>Mei 2026</td>
+<td>31</td>
+<td>20</td>
+<td>ASAS Semester Genap</td>
+</tr>
+
+<tr>
+<td>Juni 2026</td>
+<td>30</td>
+<td>10</td>
+<td>Pembagian rapor</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section-title">
+DAFTAR KETERANGAN
+</div>
+
+<div id="noteList" class="note-list"></div>
+
+<div class="footer">
+
+MIS NURUL HIDAYAH SALUBUA<br>
+Kalender Pendidikan Tahun Ajaran 2025/2026
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<h3>Tambah Keterangan</h3>
+
+<input type="text" id="selectedDate" readonly>
+
+<select id="noteType">
+
+<option value="libur">🏖 Libur</option>
+<option value="kegiatan">🎉 Kegiatan</option>
+<option value="ujian">📝 Ujian</option>
+<option value="rapat">📌 Rapat</option>
+<option value="asas">📚 ASAS</option>
+
+</select>
+
+<textarea id="noteText" placeholder="Tulis keterangan..."></textarea>
+
+<button onclick="saveNote()">💾 Simpan</button>
+
+<button onclick="closeModal()">❌ Tutup</button>
+
+</div>
+
+</div>
+
+<script>
+
+const calendar=document.getElementById("calendar");
+const noteList=document.getElementById("noteList");
+
+let currentDate=new Date();
+
+let notes=JSON.parse(localStorage.getItem("notes")) || {};
+
+function updateClock(){
+
+const now=new Date();
+
+document.getElementById("clock").innerHTML=
+"🕒 "+now.toLocaleString("id-ID");
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+function renderCalendar(){
+
+calendar.innerHTML="";
+
+const year=currentDate.getFullYear();
+
+const month=currentDate.getMonth();
+
+const monthNames=[
+"Januari","Februari","Maret","April","Mei","Juni",
+"Juli","Agustus","September","Oktober","November","Desember"
+];
+
+const monthDiv=document.createElement("div");
+
+monthDiv.className="month";
+
+monthDiv.innerHTML=`
+<div class="month-header">
+${monthNames[month]} ${year}
+</div>
+`;
+
+const table=document.createElement("table");
+
+table.innerHTML=`
+<tr>
+<th class="sunday">Min</th>
+<th>Sen</th>
+<th>Sel</th>
+<th>Rab</th>
+<th>Kam</th>
+<th class="friday">Jum</th>
+<th>Sab</th>
+</tr>
+`;
+
+const firstDay=new Date(year,month,1).getDay();
+
+const daysInMonth=new Date(year,month+1,0).getDate();
+
+let row=document.createElement("tr");
+
+for(let i=0;i<firstDay;i++){
+
+row.appendChild(document.createElement("td"));
+
+}
+
+for(let day=1;day<=daysInMonth;day++){
+
+const cell=document.createElement("td");
+
+const dateKey=`${year}-${month+1}-${day}`;
+
+cell.innerHTML=`<div>${day}</div>`;
+
+const weekday=(firstDay+day-1)%7;
+
+if(weekday===0){
+cell.classList.add("sunday");
+}
+
+if(weekday===5){
+cell.classList.add("friday");
+}
+
+const today=new Date();
+
+if(
+day===today.getDate() &&
+month===today.getMonth() &&
+year===today.getFullYear()
+){
+cell.classList.add("today");
+}
+
+if(notes[dateKey]){
+
+notes[dateKey].forEach(note=>{
+
+const span=document.createElement("span");
+
+span.className=`note ${note.type}`;
+
+span.innerText=note.text;
+
+cell.appendChild(span);
+
+});
+
+}
+
+cell.onclick=()=>openModal(dateKey);
+
+row.appendChild(cell);
+
+if((firstDay+day)%7===0){
+
+table.appendChild(row);
+
+row=document.createElement("tr");
+
+}
+
+}
+
+table.appendChild(row);
+
+monthDiv.appendChild(table);
+
+calendar.appendChild(monthDiv);
+
+renderNotes();
+
+}
+
+function openModal(date){
+
+document.getElementById("modal").style.display="flex";
+
+document.getElementById("selectedDate").value=date;
+
+}
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none";
+
+document.getElementById("noteText").value="";
+
+}
+
+function saveNote(){
+
+const date=document.getElementById("selectedDate").value;
+
+const type=document.getElementById("noteType").value;
+
+const text=document.getElementById("noteText").value;
+
+if(!text){
+
+alert("Isi keterangannya!");
+
+return;
+
+}
+
+if(!notes[date]){
+
+notes[date]=[];
+
+}
+
+notes[date].push({
+
+type:type,
+text:text
+
+});
+
+localStorage.setItem("notes",JSON.stringify(notes));
+
+closeModal();
+
+renderCalendar();
+
+}
+
+function renderNotes(){
+
+noteList.innerHTML="";
+
+Object.keys(notes).forEach(date=>{
+
+notes[date].forEach((note,index)=>{
+
+const div=document.createElement("div");
+
+div.className="note-item";
+
+div.innerHTML=`
+
+<div>
+<b>📅 ${date}</b><br>
+${note.text}
+</div>
+
+<div class="note-actions">
+
+<button onclick="editNote('${date}',${index})">
+✏ Edit
+</button>
+
+<button onclick="deleteNote('${date}',${index})">
+🗑 Hapus
+</button>
+
+</div>
+
+`;
+
+noteList.appendChild(div);
+
+});
+
+});
+
+}
+
+function deleteNote(date,index){
+
+if(confirm("Hapus keterangan ini?")){
+
+notes[date].splice(index,1);
+
+if(notes[date].length===0){
+
+delete notes[date];
+
+}
+
+localStorage.setItem("notes",JSON.stringify(notes));
+
+renderCalendar();
+
+}
+
+}
+
+function editNote(date,index){
+
+const newText=prompt(
+"Edit Keterangan",
+notes[date][index].text
+);
+
+if(newText){
+
+notes[date][index].text=newText;
+
+localStorage.setItem("notes",JSON.stringify(notes));
+
+renderCalendar();
+
+}
+
+}
+
+function prevMonth(){
+
+currentDate.setMonth(currentDate.getMonth()-1);
+
+renderCalendar();
+
+}
+
+function nextMonth(){
+
+currentDate.setMonth(currentDate.getMonth()+1);
+
+renderCalendar();
+
+}
+
+function goToday(){
+
+currentDate=new Date();
+
+renderCalendar();
+
+}
+
+renderCalendar();
+
+</script>
+
+</body>
+</html>
